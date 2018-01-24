@@ -57,4 +57,4 @@ The javascript to handle the login procedure would look something like this.
     });
 </script>`
 
-When the user has logged in you can access the user data in javascript space via the variable *user*.
+When the user has logged in you can access the user data in javascript space via the variable **user**.
