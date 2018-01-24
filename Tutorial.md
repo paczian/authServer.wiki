@@ -37,7 +37,6 @@ The following example assumes an html page with jQuery enabled and two buttons, 
 The javascript to handle the login procedure would look something like this.
 
 ```javascript
- <script>
     jQuery( document ).ready(function(){
 	window.user = jQuery.cookie('AuthWebSession');
 	window.logout = function () {
@@ -58,7 +57,6 @@ The javascript to handle the login procedure would look something like this.
 	    document.getElementById('loginButton').innerHTML = user.name;	
 	}
     });
- </script>
 ```
 
 When the user has logged in you can access the user data in javascript space via the variable **user**.
