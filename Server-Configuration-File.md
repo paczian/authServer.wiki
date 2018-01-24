@@ -2,8 +2,8 @@ This page describes all options in the server configuration file. The file is ca
 
 **Session**
 
-_SESSION_COOKIE_NAME_ - name of the cookie by the authServer
-_SESSION_TIMEOUT_ - timeout of the authServer cookie
+* _SESSION_COOKIE_NAME_ - name of the cookie by the authServer
+* _SESSION_TIMEOUT_ - timeout of the authServer cookie
 
 **Database**
 
