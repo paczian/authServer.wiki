@@ -1,5 +1,5 @@
-* Home
-* Tutorial
-* Server Configuration
-* Client Configuration
-* Permission Management
+* [Home](Home)
+* [Tutorial](Tutorial)
+* [Server Configuration](Server-Configuration-File)
+* [Client Configuration](Client-Configuration-File)
+* [Permission Management](Permission-Management)
