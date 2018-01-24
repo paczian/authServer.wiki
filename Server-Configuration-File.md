@@ -1,10 +1,12 @@
 This page describes all options in the server configuration file. The file is called OAuthConfig.pm and is located in the cgi-bin directory. For information on the client configuration check the [Client Configuration](Client-Configuration-File) page.
 
 **Session**
+
 SESSION_COOKIE_NAME - name of the cookie by the authServer
 SESSION_TIMEOUT - timeout of the authServer cookie
 
 **Database**
+
 You can use either an sqlite3 or mySQL database. Adjust the connect string accordingly.
 USER_DB - database name (mySQL) or path to the database file (sqlite3)
 MYSQL_USER_NAME - username with access to the mySQL auth database
