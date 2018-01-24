@@ -29,12 +29,15 @@ To use the authServer login on the app site check for the cookie. If it is not p
 
 The following example assumes an html page with jQuery enabled and two buttons, one with the id "loginButton" and one with the id "logoutButton".
 
-`<button onclick="logout();" id="logoutButton" style="display: none;">logout</button>
-<button class="btn btn-inverse" onclick="login();" id="loginButton">login</button>`
+`
+<button onclick="logout();" id="logoutButton" style="display: none;">logout</button>
+<button class="btn btn-inverse" onclick="login();" id="loginButton">login</button>
+`
 
 The javascript to handle the login procedure would look something like this.
 
-`<script>
+`
+<script>
     jQuery( document ).ready(function(){
 	window.user = jQuery.cookie('AuthWebSession');
 	window.logout = function () {
@@ -55,6 +58,7 @@ The javascript to handle the login procedure would look something like this.
 	    document.getElementById('loginButton').innerHTML = user.name;	
 	}
     });
-</script>`
+</script>
+`
 
 When the user has logged in you can access the user data in javascript space via the variable **user**.
