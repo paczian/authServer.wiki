@@ -9,3 +9,5 @@ In multi-app mode then authentication is provided for a static or an extensible 
 In single-app mode the authentication is for a single webapp and the authServer is likely located on the same webserver as the webapp itself. The webapp is configured to be trusted which means a user that logs in does not have to confirm they trust the app (this step is skipped). Otherwise the authServer acts the same as in multi-app mode.
 
 The token also allows for creating, editing and sharing of permissions. Permissions have a type and an item field as well as edit, view and owner fields. They are associated with a scope which in turn is associated with one or more users. This is done to enable easy group sharing.
+
+To get started check out the [Tutorial Page](Tutorial).
