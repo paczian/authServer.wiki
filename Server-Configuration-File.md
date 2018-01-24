@@ -2,46 +2,39 @@ This page describes all options in the server configuration file. The file is ca
 
 **Session**
 
-SESSION_COOKIE_NAME - name of the cookie by the authServer
-SESSION_TIMEOUT - timeout of the authServer cookie
+_SESSION_COOKIE_NAME_ - name of the cookie by the authServer
+_SESSION_TIMEOUT_ - timeout of the authServer cookie
 
 **Database**
 
 You can use either an sqlite3 or mySQL database. Adjust the connect string accordingly.
-USER_DB - database name (mySQL) or path to the database file (sqlite3)
-MYSQL_USER_NAME - username with access to the mySQL auth database
-MYSQL_USER_PASSWORD - password required for the mySQL auth database
-DBI_CONNECT - Perl DBI connect string to access the database
 
-# Name of the authServer. If you use the authServer for a single application, you can use
-# the name of that application and its URL here. In this case you should also set TRUSTED
-# to the same value.
-# The TRUSTED application does not require the user to confirm they want to share their
-# information with the app. Set this to 0 if you do not want to use any trusted application.
-use constant APPLICATION_NAME => "Authentication Server";
-use constant TRUSTED => "Demo App";
-use constant APPLICATION_URL => "http://localhost/index.html";
+_USER_DB_ - database name (mySQL) or path to the database file (sqlite3)
+_MYSQL_USER_NAME_ - username with access to the mySQL auth database
+_MYSQL_USER_PASSWORD_ - password required for the mySQL auth database
+_DBI_CONNECT_ - Perl DBI connect string to access the database
+_EMAIL_IS_LOGIN_ - use the email address as login and do not require a login at registration
 
-# Setting this to true will enable the registration of applications / users (if oAuth.cgi is
-# called without any parameters)
-use constant ALLOW_REGISTER_APPLICATION => 0;
-use constant ALLOW_REGISTER_USER => 1;
+**authServer webpage**
 
-# base and relative urls for the authServer and its images, javascript and stylesheets
-use constant BASE_URL => 'http://localhost';
-use constant IMAGE_DIR => '/images/';
-use constant JS_DIR => '/js/';
-use constant CSS_DIR => '/css/';
+_APPLICATION_NAME_ - title of the authServer as used in the page header
+_TRUSTED_ - application name of the trusted application for single-app mode
+_APPLICATION_URL_ - url of the trusted application or authServer to return to after registration
+_ALLOW_REGISTER_APPLICATION_ - enable / disable display of the application registration
+_ALLOW_REGISTER_USER_ - enable / disable display of the user registration
+_BASE_URL_ - authServer base url
+_IMAGE_DIR_ - relative directory for images
+_JS_DIR_ - relative directory for javascript
+_CSS_DIR_ - relative directory for stylesheets
 
-# response email and SMTP server used in registration and sharing emails
-use constant ADMIN_EMAIL => "mg-rast\@rt.mcs.anl.gov";
-use constant SMTP => "smtp.mcs.anl.gov";
-use constant EMAIL_IS_LOGIN => "";
-use constant EMAIL_REG_SUBJECT => "";
-use constant EMAIL_REG_PREFIX => "";
-use constant EMAIL_REG_SUFFIX => "";
-use constant EMAIL_SHARE_UNKNOWN_SUFFIX => "";
-use constant EMAIL_SHARE_SUBJECT => "";
-use constant EMAIL_SHARE_UNKNOWN_PREFIX => "";
-use constant EMAIL_SHARE_KNOWN => "";
-use constant EMAIL_SHARE_SUBJECT => "";
+**email settings**
+
+_ADMIN_EMAIL_ - administrator email address
+_SMTP_ - SMPT server address used to send registration emails
+_EMAIL_REG_SUBJECT_ - subject line for registration emails
+_EMAIL_REG_PREFIX_ - prefix for the body in the registration email
+_EMAIL_REG_SUFFIX_ - suffix for the body in the registration email
+_EMAIL_SHARE_UNKNOWN_PREFIX_ - prefix for the body in sharing emails to unknown email addresses
+_EMAIL_SHARE_UNKNOWN_SUFFIX_ - suffix for the body in sharing emails to unknown email addresses
+_EMAIL_SHARE_KNOWN_ - email body for sharing to registered email addresses
+_EMAIL_SHARE_SUBJECT_ - subject line for sharing emails
