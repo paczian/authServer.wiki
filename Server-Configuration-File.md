@@ -1,1 +1,1 @@
-This page describes all options in the server configuration file. The file is called OAuthConfig.pm and is located in the cgi-bin directory. For information on the client configuration check the Client Configuration File page.
+This page describes all options in the server configuration file. The file is called OAuthConfig.pm and is located in the cgi-bin directory. For information on the client configuration check the [Client-Configuration-File](Client Configuration) page.
