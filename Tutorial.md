@@ -27,11 +27,11 @@ Your web-app needs to be set up to talk to the authServer. The first thing you n
 
 To use the authServer login on the app site check for the cookie. If it is not present, redirect to client.cgi. It will handle the rest of the flow and return to the site of the app with a cookie containing the users credentials.
 
-The following example assumes an html page with jQuery enabled and two buttons, one with the id "loginButton" and one with the id "logoutButton".
+The following example assumes an html page with jQuery and the jQuery.cookie module enabled and two buttons:
 
 ```html
  <button onclick="logout();" id="logoutButton" style="display: none;">logout</button>
- <button class="btn btn-inverse" onclick="login();" id="loginButton">login</button>
+ <button onclick="login();" id="loginButton">login</button>
 ```
 
 The javascript to handle the login procedure would look something like this.
