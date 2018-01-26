@@ -53,15 +53,22 @@ Returns a JSON object with a _token_ field that contains the token to request th
 **output**
 Returns a JSON object containing the fields
 * _login_
-* _name_ - 
-* _email_ - 
-* _admin_ - 
-* _token_ - 
+* _name_
+* _email_
+* _admin_
+* _token_
 In an error case this will return a JSON object containing an _ERROR_ field specifying the error.
 
 ## Admin functions
+All admin functions require the use of an access_token that specifies a user with the admin attribute. If there is no auth_token or the user is not an admin, the return is a JSON object with an _ERROR_ field specifying the error.
 
 ### users
+Returns a list of all users. The return format is as follows
+```javascript
+ {"ERROR": false,
+  "columns": ["login","name","email","admin","confirmed","date"],
+  "data": [ USERDATA ] }
+```
 
 ### user_details
 
