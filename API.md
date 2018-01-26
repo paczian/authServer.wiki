@@ -1,29 +1,37 @@
 The basic action is defined by the action parameter. The different actions are described below.
 
-* register_application
+# Registration
 
-* user_details
+## register_application
 
-* register_user
+## register_user
 
-* verify
+## verify
 
-* dialog
+# oAuth2 Protocol
 
-* token
+## dialog
 
-* data
+## token
 
-* users
+## data
 
-* impersonate
+# Admin functions
 
-* reconfirm
+## users
 
-* rights
+## user_details
 
-* modrights
+## impersonate
 
-* modscope
+## reconfirm
 
-* claim
+# Permission management
+
+## rights
+
+## modrights
+
+## modscope
+
+## claim
