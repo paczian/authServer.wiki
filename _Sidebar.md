@@ -2,5 +2,6 @@
 * [Tutorial](Tutorial)
 * [Server Configuration](Server-Configuration-File)
 * [Client Configuration](Client-Configuration-File)
+* [User Management](User-Management)
 * [Permission Management](Permission-Management)
 * [API](API)
