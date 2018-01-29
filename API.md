@@ -59,6 +59,10 @@ Returns a JSON object containing the fields
 * _token_
 In an error case this will return a JSON object containing an _ERROR_ field specifying the error.
 
+### user_details
+**output**
+Returns HTML with the login, token, name and email of the currently logged in user identified by the cookie.
+
 ## Admin functions
 All admin functions require the use of an access_token that specifies a user with the admin attribute. If there is no auth_token or the user is not an admin, the return is a JSON object with an _ERROR_ field specifying the error.
 
@@ -70,18 +74,67 @@ Returns a list of all users. The return format is as follows
   "data": [ USERDATA ] }
 ```
 
-### user_details
-
 ### impersonate
+**input**
+* _login_ - login of the user to impersonate
+
+**output**
+JSON object where the data attribute contains an object with the details of the user to be impersonated:
+* _login_ - login of the user
+* _name_ - full name of the user
+* _email_ - email address of the user
+* _admin_ - boolean whether the user is an admin
+* _token_ - access_token of the user
 
 ### reconfirm
+This will send a new confirm email message to a registered user that has not yet confirmed the email address. This can also be used if something got messed up during the previous email confirmation.
+**input**
+* _login_ - login of the user to impersonate
+
+**output**
+JSON object with an _ERROR_ and a _message_ attribute where the message contains a text including the email address of the recipient.
 
 ## Permission management
 
 ### rights
+If the user is not an administrator this will return their permissions. If the user is an admin this will return the permissions of all users. The out is a JSON object of the following structure:
+```javascript
+{ "ERROR": false,
+  "columns": [ "type", "item", "edit", "view", "owner", "users" ],
+  "data": [
+      ROWS OF USER PERMISSION DATA
+  ]
+```
 
 ### modrights
+Creates, deletes or modifies permissions to a list of items.
+**input**
+* _scope_ - for existing users the permission will be granted immediately. A notification email will be sent out to the user.
+* _email_ - if this is an existing user, permissions will be granted immediately. A notification email will be sent out to the user. If the email does not exist in the system, a sharing token will be generated and sent to the email address with a link to a claim token page where it can be claimed with an existing or newly created account.
+* _type_ - type attribute of the permission
+* _item_ - list of items to create/delete/modify permission for
+* _add_ - set this to true if the permission is to be created
+* _del_ - set this to true if the permission is to be deleted
+* _edit_ - boolean whether the scope should have edit permissions
+* _view_ - boolean whether the scope should have view permissions
+* _owner_ - boolean whether the scope should have owner privileges
+
+**output**
+Returns a JSON object with _ERROR_ and _data_ attributes where the data attribute contains the success message.
 
 ### modscope
+Creates or deletes a scope. Scopes is a many to many relation between users and rights.
+**input**
+* _user_ - login of the user to create /delete the scope for
+* _name_ - name of the scope to create / delete
+* _del_ - set this to true if the scope is to be deleted, if not set or false the scope will be added.
+
+**output**
+Returns a JSON object with _ERROR_ and _data_ attributes where the data attribute contains the success message.
 
 ### claim
+**input**
+* _token_ - the token connected to the permission that was shared
+
+**output**
+Returns HTML that offers options to claim the permission. This can be claimed with an existing account or a new one.
