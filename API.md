@@ -59,9 +59,21 @@ Returns a JSON object containing the fields
 * _token_
 In an error case this will return a JSON object containing an _ERROR_ field specifying the error.
 
+## Generic
+
 ### user_details
 **output**
 Returns HTML with the login, token, name and email of the currently logged in user identified by the cookie.
+
+### commandline login
+The commandline login does not require an action parameter.
+**input**
+* _login_ - the user login
+* _pass_ - the user password
+* _cmd_ - this must be true to indicate a command-line login versus a website login
+
+**output**
+Returns a JSON object with the token attribute whose value is the access token of the user.
 
 ## Admin functions
 All admin functions require the use of an access_token that specifies a user with the admin attribute. If there is no auth_token or the user is not an admin, the return is a JSON object with an _ERROR_ field specifying the error.
