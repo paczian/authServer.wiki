@@ -8,7 +8,8 @@ The basic action is defined by the action parameter. The different actions are d
 * _application_ - name of the target application
 
 **output**
-* HTML page including the application secret required for the application to initiate the oAuth protocol
+
+HTML page including the application secret required for the application to initiate the oAuth protocol
 
 ### register_user
 **input**
@@ -20,7 +21,8 @@ The basic action is defined by the action parameter. The different actions are d
 * _token_ - this is a token from a permission share that can be picked up along with the user registration
 
 **output**
-* HTML showing the success / error status of the request
+
+HTML showing the success / error status of the request
 
 ### verify
 **input**
@@ -35,6 +37,7 @@ The basic action is defined by the action parameter. The different actions are d
 * _redirect_url_ - application auth client url as registered with the authServer
 
 **output**
+
 This will prompt a login screen if the user is not logged in. If the user is logged in an has not accepted the application, it will show an accept request. If there is a user that has accepted the application this will redirect to the applicatoni auth client url and pass a the parameter _code_ with a code required to further the oAuth2 process. In an error case this will return a JSON object containing an _ERROR_ field specifying the error.
 
 ### token
@@ -44,6 +47,7 @@ This will prompt a login screen if the user is not logged in. If the user is log
 * _code_ - code given to the callback url during the dialog part of the oAuth protocol
 
 **output**
+
 Returns a JSON object with a _token_ field that contains the token to request the user data. In an error case this will return a JSON object containing an _ERROR_ field specifying the error.
 
 ### data
@@ -51,6 +55,7 @@ Returns a JSON object with a _token_ field that contains the token to request th
 * _access_token_ - token received in the token part of the oAuth protocol
 
 **output**
+
 Returns a JSON object containing the fields
 * _login_
 * _name_
@@ -63,6 +68,7 @@ In an error case this will return a JSON object containing an _ERROR_ field spec
 
 ### user_details
 **output**
+
 Returns HTML with the login, token, name and email of the currently logged in user identified by the cookie.
 
 ### commandline login
@@ -73,6 +79,7 @@ The commandline login does not require an action parameter.
 * _cmd_ - this must be true to indicate a command-line login versus a website login
 
 **output**
+
 Returns a JSON object with the token attribute whose value is the access token of the user.
 
 ## Admin functions
@@ -91,6 +98,7 @@ Returns a list of all users. The return format is as follows
 * _login_ - login of the user to impersonate
 
 **output**
+
 JSON object where the data attribute contains an object with the details of the user to be impersonated:
 * _login_ - login of the user
 * _name_ - full name of the user
@@ -104,6 +112,7 @@ This will send a new confirm email message to a registered user that has not yet
 * _login_ - login of the user to impersonate
 
 **output**
+
 JSON object with an _ERROR_ and a _message_ attribute where the message contains a text including the email address of the recipient.
 
 ## Permission management
@@ -132,6 +141,7 @@ Creates, deletes or modifies permissions to a list of items.
 * _owner_ - boolean whether the scope should have owner privileges
 
 **output**
+
 Returns a JSON object with _ERROR_ and _data_ attributes where the data attribute contains the success message.
 
 ### modscope
@@ -142,6 +152,7 @@ Creates or deletes a scope. Scopes is a many to many relation between users and 
 * _del_ - set this to true if the scope is to be deleted, if not set or false the scope will be added.
 
 **output**
+
 Returns a JSON object with _ERROR_ and _data_ attributes where the data attribute contains the success message.
 
 ### claim
@@ -149,4 +160,5 @@ Returns a JSON object with _ERROR_ and _data_ attributes where the data attribut
 * _token_ - the token connected to the permission that was shared
 
 **output**
+
 Returns HTML that offers options to claim the permission. This can be claimed with an existing account or a new one.
